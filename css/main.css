@@ -164,10 +164,6 @@ h2 {
   display: inline-block;
 }
 
-.entries a.glitch {
-  text-decoration-color: var(--text);
-}
-
 .entries p {
   grid-column: 1 / -1;
 }
@@ -195,6 +191,11 @@ a {
 
 a:hover {
   text-decoration-color: currentColor;
+}
+
+/* After a:hover, whose currentColor is transparent mid-glitch. */
+a.glitch {
+  text-decoration-color: var(--text);
 }
 
 a:focus-visible {
