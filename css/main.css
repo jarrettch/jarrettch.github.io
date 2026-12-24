@@ -37,6 +37,8 @@ p,
 }
 
 .monogram {
+  width: fit-content;
+  height: 1em;
   margin-bottom: 3.5rem;
   font-size: 2rem;
   font-weight: 700;
@@ -46,6 +48,76 @@ p,
 
 .monogram span {
   color: var(--muted);
+}
+
+/* Spider-Verse-style glitch: 8 held frames at 12fps. The real text is hidden
+   while two copies, clipped to its top and bottom, tear in opposite directions.
+   Fonts only swap on the copies, so the layout never shifts. */
+.glitch {
+  position: relative;
+  animation: glitch-jitter 664ms step-end;
+}
+
+.glitch,
+.glitch span {
+  color: transparent;
+}
+
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0 auto auto 0;
+  color: var(--text);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.glitch::before {
+  animation: glitch-top 664ms step-end, glitch-type 664ms step-end;
+}
+
+.glitch::after {
+  animation: glitch-bottom 664ms step-end, glitch-type 664ms step-end;
+}
+
+@keyframes glitch-jitter {
+  0% { transform: skewX(-8deg); }
+  12.5% { transform: translate(2px, -1px); }
+  25% { transform: rotate(-3deg); }
+  37.5% { transform: translate(-1px, 1px); }
+  50% { transform: skewX(6deg); }
+  62.5% { transform: rotate(2deg); }
+  75%, 100% { transform: none; }
+}
+
+@keyframes glitch-type {
+  0%, 25%, 50%, 75%, 100% { font-family: inherit; font-style: inherit; letter-spacing: inherit; }
+  12.5% { font-family: Impact, sans-serif; font-style: inherit; letter-spacing: 0; }
+  37.5% { font-family: Georgia, serif; font-style: italic; letter-spacing: 0; }
+  62.5% { font-family: "Arial Black", sans-serif; font-style: inherit; letter-spacing: 0; }
+}
+
+@keyframes glitch-top {
+  0% { clip-path: inset(-20% -50% 62%); transform: translateX(-0.3em); text-shadow: 0.14em 0 #19c3ff, -0.14em 0 #ff1f4b; }
+  12.5% { clip-path: inset(-20% -50% 35%); transform: translateX(0.2em); text-shadow: -0.12em 0.04em #19c3ff, 0.12em 0 #ff1f4b; }
+  25% { clip-path: inset(-20% -50% 55%); transform: translateX(-0.12em); text-shadow: 0.1em 0 #ffe600, -0.12em 0 #ff1f9c; }
+  37.5% { clip-path: inset(-20% -50% 30%); transform: translateX(0.16em); text-shadow: 0.12em 0 #19c3ff, -0.1em 0.04em #ff1f4b; }
+  50% { clip-path: inset(-20% -50% 65%); transform: translateX(-0.2em); text-shadow: -0.1em 0 #19c3ff, 0.1em 0 #ff1f4b; }
+  62.5% { clip-path: inset(-20% -50% 45%); transform: translateX(0.08em); text-shadow: 0.1em 0 #ffe600, -0.1em 0 #ff1f9c; }
+  75% { clip-path: inset(-20% -50% 50%); transform: translateX(-0.05em); text-shadow: 0.06em 0 #19c3ff, -0.06em 0 #ff1f4b; }
+  87.5%, 100% { clip-path: inset(-20% -50% 50%); transform: none; text-shadow: 0.03em 0 #19c3ff, -0.03em 0 #ff1f4b; }
+}
+
+@keyframes glitch-bottom {
+  0% { clip-path: inset(38% -50% -30%); transform: translateX(0.25em); text-shadow: -0.12em 0 #19c3ff, 0.12em 0 #ff1f4b; }
+  12.5% { clip-path: inset(65% -50% -30%); transform: translateX(-0.25em); text-shadow: 0.12em 0 #19c3ff, -0.12em 0 #ff1f4b; }
+  25% { clip-path: inset(45% -50% -30%); transform: translateX(0.18em); text-shadow: -0.12em 0 #ffe600, 0.1em 0 #ff1f9c; }
+  37.5% { clip-path: inset(70% -50% -30%); transform: translateX(-0.2em); text-shadow: 0.1em 0 #19c3ff, -0.1em 0 #ff1f4b; }
+  50% { clip-path: inset(35% -50% -30%); transform: translateX(0.1em); text-shadow: 0.12em 0 #19c3ff, -0.12em 0 #ff1f4b; }
+  62.5% { clip-path: inset(55% -50% -30%); transform: translateX(-0.12em); text-shadow: 0.1em 0 #ffe600, -0.1em 0 #ff1f9c; }
+  75% { clip-path: inset(50% -50% -30%); transform: translateX(0.05em); text-shadow: 0.06em 0 #19c3ff, -0.06em 0 #ff1f4b; }
+  87.5%, 100% { clip-path: inset(50% -50% -30%); transform: none; text-shadow: 0.03em 0 #19c3ff, -0.03em 0 #ff1f4b; }
 }
 
 .intro h1 {
@@ -86,6 +158,14 @@ h2 {
 .entries h3 {
   grid-column: 1;
   font-weight: 500;
+}
+
+.entries a {
+  display: inline-block;
+}
+
+.entries a.glitch {
+  text-decoration-color: var(--text);
 }
 
 .entries p {

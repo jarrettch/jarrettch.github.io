@@ -80,5 +80,28 @@
       </nav>
     </footer>
   </main>
+  <script>
+    const monogram = document.querySelector('.monogram');
+    const jobs = document.querySelectorAll('#experience + .entries li');
+    const projectLinks = document.querySelectorAll('#projects + .entries a');
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+    // Re-adding the class mid-glitch is a no-op, so sweeping a list doesn't strobe.
+    const glitch = (el) => {
+      if (!reducedMotion.matches) el.classList.add('glitch');
+    };
+
+    for (const el of [monogram, ...projectLinks]) {
+      el.dataset.text = el.textContent;
+      el.addEventListener('pointerenter', () => glitch(el));
+      el.addEventListener('animationend', (event) => {
+        if (event.animationName === 'glitch-jitter') el.classList.remove('glitch');
+      });
+    }
+    for (const job of jobs) {
+      job.addEventListener('pointerenter', () => glitch(monogram));
+    }
+    glitch(monogram);
+  </script>
 </body>
 </html>
